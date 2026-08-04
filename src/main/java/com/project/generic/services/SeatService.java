@@ -1,6 +1,7 @@
 package com.project.generic.services;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 
@@ -19,7 +20,12 @@ import lombok.RequiredArgsConstructor;
 public class SeatService {
   private final SeatRepository seatRepository;
   private final DepartmentRepository departmentRepository;
-  private final MovementService movementService;
+
+  public List<SeatResponse> getAllSeats() {
+    return seatRepository.findAll().stream()
+      .map(ToMapper::toSeatResponse)
+    .toList();
+  }
 
   public SeatResponse createSeat(SeatRequest request) {
     Department department = departmentRepository.findByName(request.departmentName())

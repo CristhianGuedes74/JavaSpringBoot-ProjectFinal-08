@@ -1,5 +1,7 @@
 package com.project.generic.services;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.project.generic.models.CountAccount;
@@ -37,5 +39,16 @@ public class MovementService {
     .build();
 
     return ToMapper.toMovementResponse(movementRepository.save(movement));
+  }
+
+  public List<MovementResponse> getMovementsBySeatId(Long seatId) {
+    Seat seat = seatRepository.findById(seatId)
+      .orElseThrow(() -> new RuntimeException("Asiento no encontrado"));
+
+    List<Movement> movements = movementRepository.findBySeat(seat);
+
+    return movements.stream()
+      .map(ToMapper::toMovementResponse)
+      .toList();
   }
 }
